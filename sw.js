@@ -4,12 +4,9 @@ const CACHE_NAME = "elegance-by-miracle-v1";
 const APP_FILES = [
   "./",
   "./index.html",
-  "./manifest.json",
-  "./icon-192.png",
-  "./icon-512.png"
+  "./manifest.json"
 ];
 
-// Install and cache the main app files
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
@@ -18,7 +15,6 @@ self.addEventListener("install", event => {
   );
 });
 
-// Activate and remove old caches
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys().then(keys =>
@@ -31,12 +27,10 @@ self.addEventListener("activate", event => {
   );
 });
 
-// Serve cached pages when offline
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
 
   const url = new URL(event.request.url);
-
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
@@ -44,29 +38,27 @@ self.addEventListener("fetch", event => {
       .then(response => {
         if (response && response.ok) {
           const copy = response.clone();
-
           caches.open(CACHE_NAME)
             .then(cache => cache.put(event.request, copy));
         }
-
         return response;
       })
-      .catch(() => {
-        return caches.match(event.request)
-          .then(cached => {
-            if (cached) return cached;
+      .catch(() =>
+        caches.match(event.request).then(cached => {
+          if (cached) return cached;
 
-            if (event.request.mode === "navigate") {
-              return caches.match("./index.html");
-            }
+          if (event.request.mode === "navigate") {
+            return caches.match("./index.html");
+          }
 
-            return new Response("You are offline. Please reconnect to the internet.", {
+          return new Response(
+            "You are offline. Please reconnect to the internet.",
+            {
               status: 503,
-              headers: {
-                "Content-Type": "text/plain"
-              }
-            });
-          });
-      })
+              headers: { "Content-Type": "text/plain" }
+            }
+          );
+        })
+      )
   );
 });
