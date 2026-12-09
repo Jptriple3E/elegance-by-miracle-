@@ -1,0 +1,799 @@
+
+<!DOCTYPE html>
+<html lang="en-NG">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Elegance by Miracle | Premium Women's Fashion</title>
+
+<meta name="description" content="Shop elegant women's fashion at Elegance by Miracle. Based in Lokoja, Kogi State, delivering across Nigeria and Africa.">
+<meta name="theme-color" content="#171512">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+<style>
+:root {
+  --black:#171512;
+  --gold:#bd9661;
+  --cream:#f8f4ed;
+  --white:#ffffff;
+  --grey:#77716a;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  font-family:Arial,sans-serif;
+  background:var(--cream);
+  color:var(--black);
+}
+
+a { text-decoration:none;color:inherit; }
+
+.announcement {
+  background:var(--black);
+  color:white;
+  text-align:center;
+  padding:11px;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:20px 6%;
+  background:var(--cream);
+  position:sticky;
+  top:0;
+  z-index:10;
+  border-bottom:1px solid #e9e0d4;
+}
+
+.logo {
+  font-family:Georgia,serif;
+  font-size:23px;
+  font-weight:bold;
+}
+
+.logo span {
+  display:block;
+  color:var(--gold);
+  font:10px Arial,sans-serif;
+  letter-spacing:4px;
+  margin-top:5px;
+}
+
+nav {
+  display:flex;
+  gap:25px;
+  font-size:12px;
+  text-transform:uppercase;
+}
+
+nav a:hover { color:var(--gold); }
+
+.menu-btn {
+  display:none;
+  border:0;
+  background:none;
+  font-size:25px;
+}
+
+.hero {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:30px;
+  padding:75px 8%;
+  background:linear-gradient(120deg,#f1e9dd,#e6d8c5);
+}
+
+.eyebrow {
+  color:#a47b47;
+  letter-spacing:3px;
+  font-size:11px;
+  text-transform:uppercase;
+}
+
+.hero h1 {
+  font:clamp(45px,6vw,76px)/1.05 Georgia,serif;
+  margin:22px 0;
+  font-weight:normal;
+}
+
+.hero h1 em { color:#a47b47; }
+
+.hero p {
+  color:#625b52;
+  font-size:14px;
+  line-height:1.9;
+  max-width:430px;
+}
+
+.buttons {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:28px;
+}
+
+.btn {
+  display:inline-block;
+  padding:15px 22px;
+  background:var(--black);
+  color:white;
+  font-size:11px;
+  letter-spacing:1px;
+  border:1px solid var(--black);
+}
+
+.btn.light {
+  background:transparent;
+  color:var(--black);
+}
+
+.hero-image {
+  width:100%;
+  max-width:430px;
+  height:390px;
+  object-fit:cover;
+  background:#e4d9ca;
+  display:block;
+  margin:auto;
+}
+
+.benefits {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  background:white;
+  padding:25px 6%;
+  text-align:center;
+  gap:15px;
+}
+
+.benefits strong {
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+.benefits p {
+  color:var(--grey);
+  font-size:10px;
+  margin-top:7px;
+}
+
+.section {
+  padding:75px 7%;
+}
+
+.section-title {
+  text-align:center;
+  margin-bottom:35px;
+}
+
+.section-title h2 {
+  font:42px Georgia,serif;
+  margin:13px 0;
+  font-weight:normal;
+}
+
+.section-title p {
+  font-size:13px;
+  color:var(--grey);
+  line-height:1.7;
+}
+
+.filters {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-bottom:35px;
+}
+
+.filter {
+  padding:11px 17px;
+  background:transparent;
+  border:1px solid #ded4c7;
+  font-size:11px;
+  cursor:pointer;
+}
+
+.filter.active {
+  background:var(--black);
+  color:white;
+}
+
+.products {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:23px 15px;
+}
+
+.product {
+  background:white;
+  border:1px solid #eee7de;
+  overflow:hidden;
+}
+
+.product img {
+  width:100%;
+  height:280px;
+  object-fit:cover;
+  display:block;
+  background:#e9e0d5;
+}
+
+.product-info { padding:15px; }
+
+.product-category {
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.product h3 {
+  font:18px Georgia,serif;
+  margin:10px 0;
+}
+
+.price {
+  font-weight:bold;
+  font-size:14px;
+}
+
+.description {
+  color:var(--grey);
+  font-size:11px;
+  line-height:1.6;
+  margin:10px 0;
+}
+
+.order-btn {
+  display:block;
+  text-align:center;
+  padding:13px;
+  background:var(--black);
+  color:white;
+  font-size:10px;
+  letter-spacing:1px;
+  margin-top:13px;
+}
+
+.about {
+  background:var(--black);
+  color:white;
+  padding:75px 9%;
+  text-align:center;
+}
+
+.about h2 {
+  font:42px Georgia,serif;
+  margin:20px 0;
+  font-weight:normal;
+}
+
+.about p {
+  max-width:650px;
+  margin:auto;
+  color:#d0c7bd;
+  font-size:13px;
+  line-height:2;
+}
+
+.delivery {
+  padding:70px 8%;
+  text-align:center;
+}
+
+.delivery h2 {
+  font:40px Georgia,serif;
+  margin:15px 0;
+  font-weight:normal;
+}
+
+.delivery p {
+  color:var(--grey);
+  line-height:1.9;
+  font-size:13px;
+  max-width:600px;
+  margin:auto;
+}
+
+.contact {
+  background:#eee4d7;
+  padding:70px 8%;
+  text-align:center;
+}
+
+.contact h2 {
+  font:40px Georgia,serif;
+  margin:15px 0;
+  font-weight:normal;
+}
+
+.contact p {
+  font-size:13px;
+  line-height:1.9;
+  color:#655e56;
+}
+
+.contact-buttons {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:25px 0;
+}
+
+footer {
+  background:var(--black);
+  color:white;
+  text-align:center;
+  padding:35px 15px;
+  font-size:11px;
+  line-height:2;
+}
+
+footer p { color:#b9afa4; }
+
+.whatsapp {
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  background:#168e51;
+  color:white;
+  padding:15px 19px;
+  border-radius:40px;
+  z-index:20;
+  font-size:12px;
+  box-shadow:0 5px 20px #0003;
+}
+
+@media(max-width:900px) {
+  .products { grid-template-columns:repeat(3,1fr); }
+  .product img { height:240px; }
+}
+
+@media(max-width:650px) {
+  header { padding:16px 5%; }
+  .logo { font-size:19px; }
+  .menu-btn { display:block; }
+  nav {
+    display:none;
+    position:absolute;
+    top:65px;
+    left:0;
+    width:100%;
+    background:white;
+    padding:25px;
+    flex-direction:column;
+    gap:22px;
+  }
+  nav.open { display:flex; }
+  .hero {
+    grid-template-columns:1fr;
+    padding:50px 7%;
+  }
+  .hero-image { height:300px; }
+  .benefits { padding:20px 3%; }
+  .benefits strong { font-size:9px; }
+  .benefits p { font-size:9px; }
+  .section { padding:55px 5%; }
+  .section-title h2 { font-size:35px; }
+  .products {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:13px 9px;
+  }
+  .product img { height:215px; }
+  .product-info { padding:10px; }
+  .product h3 { font-size:15px; }
+  .description { font-size:10px; }
+  .about h2,.delivery h2,.contact h2 { font-size:33px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement">
+  BASED IN LOKOJA, KOGI STATE · DELIVERY ACROSS NIGERIA & AFRICA
+</div>
+
+<header>
+  <a href="#" class="logo">
+    Elegance by Miracle
+    <span>STYLE THAT SPEAKS</span>
+  </a>
+
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+  <nav id="navigation">
+    <a href="#">Home</a>
+    <a href="#shop">Shop</a>
+    <a href="#about">About</a>
+    <a href="#delivery">Delivery</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+
+  <div>
+    <div class="eyebrow">Discover your elegance</div>
+
+    <h1>
+      Style is your
+      <em>statement.</em>
+    </h1>
+
+    <p>
+      Discover beautiful fashion pieces designed to make
+      every moment special. Find your style, express your
+      confidence and let your elegance speak.
+    </p>
+
+    <div class="buttons">
+      <a href="#shop" class="btn">SHOP COLLECTION</a>
+
+      <a href="https://wa.me/2349115912006"
+         class="btn light">
+        CHAT WITH US
+      </a>
+    </div>
+  </div>
+
+  <img
+    class="hero-image"
+    src="assets/product-1.jpg"
+    alt="Elegance by Miracle fashion collection"
+  >
+
+</section>
+
+<section class="benefits">
+
+  <div>
+    <strong>CURATED FASHION</strong>
+    <p>Beautiful styles for every occasion</p>
+  </div>
+
+  <div>
+    <strong>EASY ORDERING</strong>
+    <p>Order directly through WhatsApp</p>
+  </div>
+
+  <div>
+    <strong>WIDER DELIVERY</strong>
+    <p>Nigeria and African destinations</p>
+  </div>
+
+</section>
+
+<section class="section" id="shop">
+
+  <div class="section-title">
+    <div class="eyebrow">Our collection</div>
+    <h2>Find Your Style</h2>
+    <p>Explore our latest fashion selections.</p>
+  </div>
+
+  <div class="filters" id="filters">
+
+    <button class="filter active" onclick="filterProducts('All',this)">All</button>
+    <button class="filter" onclick="filterProducts('Tops',this)">Tops</button>
+    <button class="filter" onclick="filterProducts('Jeans',this)">Jeans</button>
+    <button class="filter" onclick="filterProducts('Trousers',this)">Trousers</button>
+    <button class="filter" onclick="filterProducts('Two-piece sets',this)">Two-piece sets</button>
+    <button class="filter" onclick="filterProducts('Skirts',this)">Skirts</button>
+
+  </div>
+
+  <div class="products" id="products"></div>
+
+</section>
+
+<section class="about" id="about">
+
+  <div class="eyebrow">Our story</div>
+
+  <h2>Elegance in Every Detail.</h2>
+
+  <p>
+    Welcome to Elegance by Miracle, your fashion destination
+    based in Lokoja, Kogi State, Nigeria.
+
+    We believe fashion is more than clothing.
+    It is confidence, personality and self-expression.
+
+    Discover styles that help you feel beautiful,
+    confident and comfortable.
+  </p>
+
+</section>
+
+<section class="delivery" id="delivery">
+
+  <div class="eyebrow">Shop with confidence</div>
+
+  <h2>We Deliver Beyond Borders.</h2>
+
+  <p>
+    We are based in Lokoja, Kogi State, Nigeria.
+
+    We welcome orders from all parts of Nigeria
+    and customers across the African continent.
+
+    Contact us to confirm delivery availability,
+    delivery charges and estimated arrival time.
+  </p>
+
+</section>
+
+<section class="contact" id="contact">
+
+  <div class="eyebrow">Get in touch</div>
+
+  <h2>Let's Talk Fashion.</h2>
+
+  <p>
+    Have a question about a product?
+    Want to place an order?
+
+    Our team is available to assist you.
+  </p>
+
+  <div class="contact-buttons">
+
+    <a class="btn"
+       href="https://wa.me/2349115912006">
+       WHATSAPP US
+    </a>
+
+    <a class="btn light"
+       href="tel:+2348101810992">
+       CALL US
+    </a>
+
+    <a class="btn light"
+       href="mailto:atarimiracle42@gmail.com">
+       EMAIL US
+    </a>
+
+  </div>
+
+  <p>Lokoja, Kogi State, Nigeria</p>
+
+</section>
+
+<footer>
+
+  <h2 style="font-family:Georgia;font-weight:normal">
+    Elegance by Miracle
+  </h2>
+
+  <p>Style that speaks.</p>
+
+  <p>
+    Email: atarimiracle42@gmail.com
+  </p>
+
+  <p>
+    Call: 08101810992
+  </p>
+
+  <p>
+    WhatsApp: 0911 591 2006
+  </p>
+
+  <p>
+    © <span id="year"></span> Elegance by Miracle.
+    All rights reserved.
+  </p>
+
+</footer>
+
+<a class="whatsapp"
+   href="https://wa.me/2349115912006">
+   WhatsApp ↗
+</a>
+
+<script>
+
+const products = [
+
+  {
+    name:"Embellished Wide-Leg Jeans",
+    price:"₦22,000",
+    category:"Jeans",
+    image:"assets/product-1.jpg",
+    description:"Stylish embellished wide-leg denim."
+  },
+
+  {
+    name:"White Tailored Two-Piece Set",
+    price:"₦12,000",
+    category:"Two-piece sets",
+    image:"assets/product-2.jpg",
+    description:"Elegant matching top and trousers."
+  },
+
+  {
+    name:"Graphic Print T-Shirt",
+    price:"₦8,500",
+    category:"Tops",
+    image:"assets/product-3.jpg",
+    description:"Casual graphic print fashion top."
+  },
+
+  {
+    name:"Short-Sleeve Bodysuit",
+    price:"₦9,000",
+    category:"Tops",
+    image:"assets/product-4.jpg",
+    description:"Fitted short-sleeve bodysuit."
+  },
+
+  {
+    name:"Cut-Out Long-Sleeve Top",
+    price:"₦7,000",
+    category:"Tops",
+    image:"assets/product-5.jpg",
+    description:"Stylish fitted long-sleeve top."
+  },
+
+  {
+    name:"Luxury Two-Piece Set",
+    price:"₦35,000",
+    category:"Two-piece sets",
+    image:"assets/product-6.jpg",
+    description:"Elegant matching fashion set."
+  },
+
+  {
+    name:"White Shirt and Trouser Set",
+    price:"₦10,000",
+    category:"Two-piece sets",
+    image:"assets/product-7.jpg",
+    description:"Relaxed matching shirt and trousers."
+  },
+
+  {
+    name:"Casual Two-Piece Set",
+    price:"₦14,000",
+    category:"Two-piece sets",
+    image:"assets/product-8.jpg",
+    description:"Comfortable everyday matching set."
+  },
+
+  {
+    name:"Printed Wide-Leg Trousers",
+    price:"₦9,000",
+    category:"Trousers",
+    image:"assets/product-9.jpg",
+    description:"Bold printed wide-leg trousers."
+  },
+
+  {
+    name:"Maxi Skirt",
+    price:"₦11,000",
+    category:"Skirts",
+    image:"assets/product-10.jpg",
+    description:"Beautiful flowing maxi skirt."
+  }
+
+];
+
+function renderProducts(list) {
+
+  const container = document.getElementById("products");
+
+  container.innerHTML = list.map((product,index) => `
+
+    <article class="product">
+
+      <img
+        src="${product.image}"
+        alt="${product.name}"
+        loading="lazy"
+      >
+
+      <div class="product-info">
+
+        <div class="product-category">
+          ${product.category}
+        </div>
+
+        <h3>${product.name}</h3>
+
+        <div class="price">
+          ${product.price}
+        </div>
+
+        <p class="description">
+          ${product.description}
+        </p>
+
+        <a class="order-btn"
+           target="_blank"
+           rel="noopener"
+           href="https://wa.me/2349115912006?text=${encodeURIComponent(
+             "Hello Elegance by Miracle, I want to order "+product.name+" for "+product.price+". Please confirm availability and delivery."
+           )}">
+           ORDER ON WHATSAPP
+        </a>
+
+      </div>
+
+    </article>
+
+  `).join("");
+
+}
+
+function filterProducts(category,button) {
+
+  document.querySelectorAll(".filter").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  button.classList.add("active");
+
+  const filtered = category === "All"
+    ? products
+    : products.filter(product => product.category === category);
+
+  renderProducts(filtered);
+
+}
+
+function toggleMenu() {
+
+  document.getElementById("navigation")
+    .classList.toggle("open");
+
+}
+
+document.querySelectorAll("#navigation a").forEach(link => {
+
+  link.addEventListener("click", () => {
+    document.getElementById("navigation").classList.remove("open");
+  });
+
+});
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+renderProducts(products);
+
+if ("serviceWorker" in navigator) {
+
+  window.addEventListener("load", () => {
+
+    navigator.serviceWorker.register("./sw.js")
+      .catch(error => console.log("Service worker:",error));
+
+  });
+
+}
+
+</script>
+
+</body>
+</html>
